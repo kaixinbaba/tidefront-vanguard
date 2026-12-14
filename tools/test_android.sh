@@ -40,22 +40,31 @@ ready() {
   adb shell pidof "$pkg"
   adb shell dumpsys activity activities | grep -Ei 'mResumedActivity|topResumedActivity|ResumedActivity' | grep -F "$pkg" >/dev/null
 }
-grab() {
-  ready
-  adb exec-out screencap -p >"reports/$1.png"
-  test "$(wc -c <"reports/$1.png")" -gt 50000
+javac -d "$scratch" tools/AndroidScreen.java
+capture_stage() {
+  local expected="$1" state x y
+  local screen="$scratch/current.png"
+  for attempt in $(seq 1 35); do
+    sleep 2
+    adb exec-out screencap -p >"$screen"
+    read -r state x y < <(java -Djava.awt.headless=true -cp "$scratch" AndroidScreen "$screen")
+    echo "Want $expected, observed $state"
+    if [ "$state" = tutorial ]; then
+      adb shell input tap "$x" "$y"
+    elif [ "$state" = "$expected" ]; then
+      ready
+      cp "$screen" "reports/$expected.png"
+      if [ "$expected" != battle ]; then
+        adb shell input tap "$x" "$y"
+      fi
+      return 0
+    fi
+  done
+  cp "$screen" "reports/unexpected-$expected.png"
+  echo "Did not reach $expected using touch" >&2
+  exit 4
 }
-for attempt in $(seq 1 40); do
-  if grab title; then break; fi
-  sleep 2
-done
-grab title
-adb shell input keyevent KEYCODE_ENTER
-sleep 2
-grab setup
-adb shell input keyevent KEYCODE_ENTER
-sleep 3
-grab battle
-! cmp -s reports/title.png reports/setup.png || exit 3
-! cmp -s reports/setup.png reports/battle.png || exit 4
-echo "Android session stayed in the foreground. Inspect the three screenshots."
+capture_stage title
+capture_stage setup
+capture_stage battle
+echo "Verified title, setup and battle by touch on the Android emulator."
