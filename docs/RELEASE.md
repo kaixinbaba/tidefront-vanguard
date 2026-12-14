@@ -35,7 +35,7 @@ Get-FileHash .\Tidefront-v1.7.0-Windows-x86_64.zip -Algorithm SHA256
 2. 核对 Mac 通用包、Windows 与 Linux 的两种架构、Web 包与 Android 签名包。检查文档、示例、运行资源和第三方声明，排除个人存档、密钥、缓存、开发日志与内部路径。
 3. 将已签名的 APK 和实机演示放入成品目录，在目录内执行 `shasum -a 256 Tidefront-* > SHA256SUMS.txt`。将清单及各成品上传同一个 GitHub Release，核对下载后的摘要。GitHub 自动生成的源码包按标签定位，不计入这张成品清单。
 4. 将 Web 目录内容部署到 `gh-pages` 分支根目录，保留 `.nojekyll`。仅上传静态网页、运行资源和随包声明。实际打开[试玩链接](https://kaixinbaba.github.io/tidefront-vanguard/)，确认加载、中文、暂停、结束回合、重新载入和声音。
-5. [Verify Tidefront 工作流](../.github/workflows/verify.yml)由维护者手动启动，默认执行源码测试。对已发布版本，可在 `manifest` 填入本地可信的 `SHA256SUMS.txt` 文件本身的 SHA-256，选择全部平台、桌面或 Android。工作流先比对摘要，再启动平台包。Android 另检查证书，并在模拟器采集游戏画面。工作流使用只读权限，不持有发布私钥。
+5. [Verify Tidefront 工作流](../.github/workflows/verify.yml)由维护者在[Actions](https://github.com/kaixinbaba/tidefront-vanguard/actions/workflows/verify.yml)中手动启动，默认执行源码测试。对已发布版本，可在 `manifest` 填入本地可信的 `SHA256SUMS.txt` 文件本身的 SHA-256，选择全部平台、桌面或 Android。工作流先比对摘要，再启动平台包。Android 另检查证书，并在模拟器采集游戏画面。工作流使用只读权限，不持有发布私钥。
 
 ## 回退与存档
 

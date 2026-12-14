@@ -39,9 +39,9 @@ func check_public():
 	expect(app.stock.skills.size() == 37 and app.stock.maps.size() == 8, "content")
 	expect(app.theme != null and app.theme.default_font.has_char(0x68cb), "bundled CJK")
 	expect(not app.sound.unavailable and not app.sound.missing_effects, "audio catalog")
-	var product = (
-		"TidefrontRoster" if OS.has_feature("roster_preview") else "TidefrontVanguardEditor"
-	)
+	var packed = "--main-pack" in OS.get_cmdline_args() or "--packed" in OS.get_cmdline_user_args()
+	var product = "TidefrontRoster" if packed else "TidefrontVanguardEditor"
+	expect(OS.has_feature("roster_preview") == packed, "desktop export flag")
 	expect(OS.get_user_data_dir().get_file() == product, "profile separation")
 	var book = app.notices
 	expect(book.available(), "local credits")

@@ -23,7 +23,7 @@
 
 | 设备 | 选择版本 | 如何打开 |
 | --- | --- | --- |
-| 浏览器 | [网页试玩](https://kaixinbaba.github.io/tidefront-vanguard/) · [Web 离线部署包](https://github.com/kaixinbaba/tidefront-vanguard/releases/download/v1.7.0/Tidefront-v1.7.0-Web.zip) | 点击「开始试玩」，首次约 120 MB。支持 WebGL 2，手机建议横屏 |
+| 浏览器 | [网页试玩](https://kaixinbaba.github.io/tidefront-vanguard/) · [本机运行的 Web 包](https://github.com/kaixinbaba/tidefront-vanguard/releases/download/v1.7.0/Tidefront-v1.7.0-Web.zip) | 点击「开始试玩」，首次约 120 MB。支持 WebGL 2，手机建议横屏 |
 | Mac | [Apple 芯片和 Intel 通用版](https://github.com/kaixinbaba/tidefront-vanguard/releases/download/v1.7.0/Tidefront-v1.7.0-macOS-universal.zip) | 解压，打开 `Tidefront.app`。本地签名，未经 Apple 公证 |
 | Windows | [常用 x86_64](https://github.com/kaixinbaba/tidefront-vanguard/releases/download/v1.7.0/Tidefront-v1.7.0-Windows-x86_64.zip) · [ARM64](https://github.com/kaixinbaba/tidefront-vanguard/releases/download/v1.7.0/Tidefront-v1.7.0-Windows-arm64.zip) | 全部解压，启动 `Tidefront.exe`。未使用商业代码签名 |
 | Linux | [x86_64](https://github.com/kaixinbaba/tidefront-vanguard/releases/download/v1.7.0/Tidefront-v1.7.0-Linux-x86_64.tar.gz) · [ARM64](https://github.com/kaixinbaba/tidefront-vanguard/releases/download/v1.7.0/Tidefront-v1.7.0-Linux-arm64.tar.gz) | 解压后运行 `./Tidefront.x86_64` 或 `./Tidefront.arm64` |

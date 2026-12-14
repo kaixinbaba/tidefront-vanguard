@@ -24,6 +24,12 @@ bash tools/test_vanguard.sh
 
 测试覆盖图鉴和角色、技能、交锋、音乐、路线、AI 实战、存档重启与备份回退、工坊导出和回读。测试脚本会为写存档的测试建立独立 HOME，并输出本次报告目录。需要真实窗口截图及战役界面输入测试时，在有显示器的桌面运行 `TIDE_GALLERY=1 bash tools/test_vanguard.sh`。
 
+在桌面发行包上检查存档目录隔离时，请同时传入 `--packed`。例如从源码目录指定解压后的 Windows 或 Linux 数据文件。脚本只使用测试模式，不会载入玩家数据。
+
+```bash
+"$GODOT" --headless --main-pack "$PCK" --script "$PWD/tests/public_build.gd" -- --qa --packed
+```
+
 ## 修改内容
 
 | 入口 | 职责 |

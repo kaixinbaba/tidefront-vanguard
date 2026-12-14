@@ -1,4 +1,5 @@
 name: Verify Tidefront
+run-name: Verify Tidefront • ${{ github.ref_name }} • ${{ inputs.manifest && inputs.native || 'source' }}
 on:
   workflow_dispatch:
     inputs:
@@ -44,6 +45,7 @@ jobs:
   desktop:
     if: inputs.manifest != '' && inputs.native != 'android'
     timeout-minutes: 12
+    name: Launch ${{ matrix.target }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
