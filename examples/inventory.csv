@@ -1,0 +1,76 @@
+group,id,name,price,title,stat,bonus,filter,skill,super_skill,cost,effects,desc
+units,scout,先锋步兵,1000,,,,,,,,,
+units,ranger,重装火箭兵,3000,,,,,,,,,
+units,rover,山猫侦察车,4000,,,,,,,,,
+units,coach,阿特拉斯补给车,5000,,,,,,,,,
+units,bastion,突击主战坦克,7000,,,,,,,,,
+units,ram,堡垒重型坦克,16000,,,,,,,,,
+units,sol,赫利俄斯新型坦克,22000,,,,,,,,,
+units,lobber,雷鸣自行火炮,6000,,,,,,,,,
+units,meteor,冰雹多管火箭炮,15000,,,,,,,,,
+units,prism,双联高射防空车,8000,,,,,,,,,
+units,veil,天盾防空导弹车,12000,,,,,,,,,
+units,wasp,大黄蜂武装直升机,9000,,,,,,,,,
+units,lift,信天翁运输直升机,5000,,,,,,,,,
+units,swift,猛禽制空战斗机,20000,,,,,,,,,
+units,manta,秃鹰战略轰炸机,22000,,,,,,,,,
+units,ferryboat,两栖抢滩登陆舰,12000,,,,,,,,,
+units,coral,神盾护卫巡洋舰,18000,,,,,,,,,
+units,eel,幽影潜航猎杀艇,20000,,,,,,,,,
+units,whale,利维坦无畏战列舰,28000,,,,,,,,,
+commanders,lan,斯帕克,,机械维修与恢复,repair,8,all,lan_power,lan_limit,,,
+commanders,sha,瓦尔基里,,步兵和占领,capture,5,soft,sha_power,sha_limit,,,
+commanders,fei,泰坦,,近距离作战,power,18,heavy,fei_power,fei_limit,,,
+commanders,sue,奥蕾莉亚,,运气加成,luck,14,all,sue_power,sue_limit,,,
+commanders,bo,巴扎尔,,商店和折扣,rebate,10,all,bo_power,bo_limit,,,
+commanders,bai,博雷亚斯,,雪天与气候,defense,8,all,bai_power,bai_limit,,,
+commanders,lin,霍克艾,,远程支援,reach,1,all,lin_power,lin_limit,,,
+commanders,lu,斯特林,,资金与采购,rebate,20,all,lu_power,lu_limit,,,
+commanders,ka,将星信玄,,高投入与防守,defense,15,all,ka_power,ka_limit,,,
+commanders,ye,赛芙,,视野与反击,reply,24,all,ye_power,ye_limit,,,
+commanders,mi,泽菲尔,,直升机和步兵,power,14,soft,mi_power,mi_limit,,,
+commanders,fin,法尔肯,,空中部队与再行动,power,15,sky,fin_power,fin_limit,,,
+commanders,mo,克拉肯,,海上部队与天气,defense,13,sea,mo_power,mo_limit,,,
+commanders,oak,薇加德,,车辆和补给,speed,1,heavy,oak_power,oak_limit,,,
+commanders,shi,布鲁图斯,,高波动的运气,luck,26,all,shi_power,shi_limit,,,
+commanders,jin,维斯帕,,全军恢复与消耗,power,10,all,jin_power,jin_limit,,,
+commanders,yin,格蕾姆琳,,利用地形,cover,1,all,yin_power,yin_limit,,,
+commanders,sen,维珀,,快速积攒能力,battery,6,all,sen_power,sen_limit,,,
+commanders,xi,厄克利普斯,,陨石与地形,march,1,all,xi_power,,,,
+skills,lan_power,急速抢修,,,,,,,,45,heal:self:all:20,全军恢复 20 点兵力。
+skills,lan_limit,超频升级,,,,,,,,89,heal:self:all:50|speed:self:all:1|power:self:all:10,全军恢复 50，机动 +1，威力 +10%。
+skills,sha_power,双倍速行,,,,,,,,42,speed:self:soft:1|power:self:soft:20|march:self:soft:1,步兵机动 +1，威力 +20%，无视地形额外消耗。
+skills,sha_limit,胜利进军,,,,,,,,85,speed:self:soft:2|power:self:soft:35|capture:self:soft:200|march:self:soft:1,步兵机动 +2，威力 +35%，直接完成占领。
+skills,fei_power,重装强袭,,,,,,,,42,speed:self:heavy:1|power:self:heavy:25,装甲机动 +1，威力 +25%。
+skills,fei_limit,极限爆发,,,,,,,,84,speed:self:heavy:2|power:self:heavy:50,装甲机动 +2，威力 +50%。
+skills,sue_power,幸运之星,,,,,,,,39,luck:self:all:35,本回合每次进攻的幸运上限额外提高 35%。
+skills,sue_limit,幸运女神,,,,,,,,83,luck:self:all:85,本回合每次进攻的幸运上限额外提高 85%。
+skills,bo_power,讨价还价,,,,,,,,43,rebate:self:all:40,本回合全军生产改为半价。
+skills,bo_limit,商会同盟,,,,,,,,86,rebate:self:all:40|market:self:all:1,全军半价，可在己方城市临时生产陆军。
+skills,bai_power,暴风雪,,,,,,,,40,snow:self:all:1|speed:other:heavy:-2|speed:other:soft:-2,降雪至下个己方回合，敌方地面机动 −2。
+skills,bai_limit,严冬之怒,,,,,,,,89,snow:self:all:1|speed:other:heavy:-2|speed:other:soft:-2|heal:other:all:-20,降雪，敌方地面机动 −2，敌军损失 20 兵力，最低保留 1。
+skills,lin_power,精确狙击,,,,,,,,42,reach:self:all:1|power:self:heavy:15,间接部队射程 +1，装甲威力 +15%。
+skills,lin_limit,超级狙击,,,,,,,,88,reach:self:all:2|power:self:heavy:35,间接部队射程 +2，装甲威力 +35%。
+skills,lu_power,淘金热,,,,,,,,34,interest:self:all:50,按当前资金的 50% 追加补给金。
+skills,lu_limit,金钱力量,,,,,,,,84,savings:self:all:4,"每存 1,000 金，威力 +4%，最多 +100%。"
+skills,ka_power,士气高扬,,,,,,,,49,power:self:all:25|defense:self:all:10,全军威力 +25%，防护 +10。
+skills,ka_limit,武士之魂,,,,,,,,96,power:self:all:30|defense:self:all:20|reply:self:all:65,全军威力 +30%，防护 +20，反击倍率提高 65 点。
+skills,ye_power,增强视野,,,,,,,,38,sonar:self:all:1|reply:self:all:30,全队可探测潜航，反击倍率提高 30 点。
+skills,ye_limit,反制预判,,,,,,,,77,sonar:self:all:1|defense:self:all:18|reply:self:all:90,全军探测，防护 +18，反击倍率提高 90 点。
+skills,mi_power,旋翼指令,,,,,,,,45,power:self:sky:25|muster:self:all:1,空中威力 +25%，己方空闲城市各增援一队步兵。
+skills,mi_limit,空降突袭,,,,,,,,91,power:self:sky:45|muster:self:all:2,空中威力 +45%，己方空闲城市各增援一队重装步兵。
+skills,fin_power,闪电推进,,,,,,,,46,speed:self:sky:1|power:self:sky:22|defense:self:sky:10,空中机动 +1，威力 +22%，防护 +10。
+skills,fin_limit,闪电突袭,,,,,,,,98,power:self:sky:25|refresh:self:heavy:50|refresh:self:sky:50|refresh:self:sea:50,空中威力 +25%，已行动的装甲、海空部队可再次行动。
+skills,mo_power,海啸,,,,,,,,45,heal:other:all:-10|speed:self:sea:1,敌方全军损失 10 兵力，海军机动 +1。
+skills,mo_limit,台风,,,,,,,,89,rainfall:self:all:1|heal:other:all:-20|speed:other:sky:-2,降雨，敌方全军损失 20 兵力，空中机动 −2。
+skills,oak_power,涡轮增压,,,,,,,,40,speed:self:heavy:1|power:self:heavy:20|heal:self:heavy:10,装甲机动 +1、威力 +20%，恢复 10 兵力。
+skills,oak_limit,极速超载,,,,,,,,83,speed:self:heavy:2|power:self:heavy:35|heal:self:heavy:25,装甲机动 +2、威力 +35%，恢复 25 兵力。
+skills,shi_power,蛮力打击,,,,,,,,39,luck:self:all:60|power:self:all:-15,全军幸运上限额外提高 60%，基础威力 −15%。
+skills,shi_limit,狂暴粉碎,,,,,,,,82,luck:self:all:120|power:self:all:-25,全军幸运上限额外提高 120%，基础威力 −25%。
+skills,jin_power,黑色波动,,,,,,,,56,heal:other:all:-10|heal:self:all:10,敌方全军损失 10 兵力，己方全军恢复 10。
+skills,jin_limit,黑色风暴,,,,,,,,100,heal:other:all:-20|heal:self:all:20,敌方全军损失 20 兵力，己方全军恢复 20。
+skills,yin_power,地形战术,,,,,,,,45,march:self:all:1|cover:self:all:1,通行地形消耗降至 1 点，地形威力加成翻倍。
+skills,yin_limit,极限战术,,,,,,,,94,march:self:all:1|cover:self:all:2|defense:self:all:12,地形消耗降至 1 点，地形威力加成翻三倍，防护 +12。
+skills,sen_power,侧步突进,,,,,,,,28,speed:self:all:1,全军机动 +1。
+skills,sen_limit,响尾蛇,,,,,,,,64,speed:self:all:2|power:self:all:12,全军机动 +2，威力 +12%。
+skills,xi_power,陨星坠落,,,,,,,,100,meteor_blast:other:all:80,锁定敌军价值最密集的区域，中心及周围两格损失 80 兵力，最低保留 1。

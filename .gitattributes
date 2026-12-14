@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.webp binary
+licenses/*.txt -text
+examples/*.csv -text
+examples/*.json -text
+*.gd linguist-language=GDScript
+*.import linguist-generated
+*.uid linguist-generated
+licenses/* linguist-vendored

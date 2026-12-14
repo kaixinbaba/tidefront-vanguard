@@ -1,0 +1,13 @@
+群岛战棋 · 破晓前线   /   Tidefront Tactics
+
+由 kaixinbaba 维护的非官方、非商业同人战棋。本作受 GBA《高级战争 2》启发，与任天堂、Intelligent Systems 没有隶属、合作或背书关系。《Advance Wars》等名称、原作角色和相关权利属于各自权利人。
+
+本版使用项目提供的重绘图像、合成配乐和音效。部分名称和数值用于对照。项目不随附商业游戏 ROM、原录音或从游戏中提取的原始图集。图像制作有生成式 AI 参与。
+
+可免费下载、安装、本地编译和个人试玩。源码公开供学习，不附带通用开源授权。未经相应许可，请勿另行发布整包、拆分分发素材或作商业用途。第三方组件适用各自许可。详见仓库 COPYRIGHT.md。
+
+引擎    Godot Engine 4.8 stable
+字体    Noto Sans SC，SIL Open Font License 1.1
+音乐    使用 S. Christian Collins 的 GeneralUser GS 渲染，本版不包含音色库文件
+
+项目与反馈    https://github.com/kaixinbaba/tidefront-vanguard

@@ -1,0 +1,94 @@
+name: Verify Tidefront
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: SHA-256 of the trusted release SHA256SUMS.txt (blank for source tests only)
+        type: string
+        required: false
+      native:
+        description: Native smoke tests
+        type: choice
+        options:
+          - all
+          - desktop
+          - android
+        default: all
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test a fresh source checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/version.py --check
+          file=Godot_v4.8-stable_linux.x86_64
+          curl --retry 3 -fsSL "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/$file.zip" -o "$RUNNER_TEMP/godot.zip"
+          echo "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  $RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          export GODOT="$RUNNER_TEMP/$file"
+          TIDE_REPORT_DIR="$RUNNER_TEMP/tests" bash tools/test_vanguard.sh
+          "$GODOT" --headless --script tests/public_build.gd -- --qa | tee "$RUNNER_TEMP/public.log"
+          grep -q '^PUBLIC BUILD OK' "$RUNNER_TEMP/public.log"
+          for path in "$RUNNER_TEMP/tests/Workshop/"*; do
+            cmp "$path" "examples/$(basename "$path")"
+          done
+  desktop:
+    if: inputs.manifest != '' && inputs.native != 'android'
+    timeout-minutes: 12
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, target: Linux-x86_64}
+          - {os: ubuntu-24.04-arm, target: Linux-arm64}
+          - {os: windows-2025, target: Windows-x86_64}
+          - {os: windows-11-arm, target: Windows-arm64}
+          - {os: macos-15, target: macOS-universal}
+          - {os: macos-15-intel, target: macOS-universal}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Validate archive, boot game and campaign
+        shell: bash
+        env:
+          DIGEST: ${{ inputs.manifest }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          if [[ "${RUNNER_OS}" = Windows ]]; then
+            python tools/verify_release.py "$TARGET" "$DIGEST"
+          else
+            python3 tools/verify_release.py "$TARGET" "$DIGEST"
+          fi
+  android:
+    if: inputs.manifest != '' && inputs.native != 'desktop'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Verify signature and launch a test match
+        env:
+          DIGEST: ${{ inputs.manifest }}
+        run: python3 tools/verify_release.py Android "$DIGEST"
+      - name: Retain only the emulator game screens
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-smoke
+          path: reports/*.png
+          retention-days: 1
+          if-no-files-found: warn
