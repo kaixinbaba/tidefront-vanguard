@@ -1,0 +1,28 @@
+群岛战棋 · 破晓前线    /    Tidefront Tactics
+
+TL;DR  全部解压，启动游戏，在「出击准备」连续按两次 Enter 或手柄 A 即可挑战 AI。
+请先备份旧存档。新开正式单局会替换原有单局进度，战役使用独立的三个槽位。
+
+Windows  启动 Tidefront.exe，保留同目录的 Tidefront.pck。
+macOS    打开 Tidefront.app。应用为本地签名，未经过 Apple 公证。
+Linux    运行 ./Tidefront.x86_64 或 ./Tidefront.arm64，保留同目录的 Tidefront.pck。
+Web      从网页链接进入，或解压 Web 包后在 index.html 所在目录执行
+         python3 -m http.server 8000 --bind 127.0.0.1
+         浏览器打开 http://127.0.0.1:8000/ ，点击「开始试玩」。
+Android  安装该版本已签名的 APK，横屏点击菜单和战场操作。
+Workshop 工坊包是 2 个 JSON 和 7 张 CSV。请从游戏的「创作工坊」导入。
+
+键盘  方向键或 WASD 移动，Enter 确定，Esc 返回，P 暂停，E 结束回合后再确认。
+手柄  十字键或左摇杆移动，A 确定，B 返回，Start 暂停，右扳机结束回合。
+触屏  点击界面按钮和地图格。精细编辑、中文输入和文件管理推荐桌面版。
+主菜单按 F 打战役，R 看图鉴，V 试听，L 查阅制作与许可。
+图鉴试演、航线练习和工坊试玩不写入正式战局。
+存档保存在当前设备或浏览器，清除站点数据或卸载前请留意本地进度。
+
+仅在信任发布者且下载文件校验通过时打开。无需关闭系统安全功能。
+本作是非官方的个人学习与试玩项目。使用范围和第三方声明见 COPYRIGHT.md。
+
+网页试玩    https://kaixinbaba.github.io/tidefront-vanguard/
+下载地址    https://github.com/kaixinbaba/tidefront-vanguard/releases/latest
+图文指南    https://github.com/kaixinbaba/tidefront-vanguard/blob/release/1.7/docs/PLAY.md
+项目主页    https://github.com/kaixinbaba/tidefront-vanguard

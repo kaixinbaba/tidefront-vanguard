@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#091d35">
+<meta name="robots" content="noindex,nofollow">
+<title>群岛战棋 · 破晓前线 · 网页试玩</title>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#07192d;color:#fff8dc;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Microsoft YaHei","Noto Sans SC",sans-serif}
+main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;min-height:0;min-width:0;overflow:hidden}
+#canvas{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;outline:none;touch-action:none}
+#status{position:absolute;inset:0;isolation:isolate;display:flex;align-items:center;padding:clamp(20px,6vw,100px);background:#0a3049}
+#status:before,#status:after{content:"";position:absolute;inset:0;z-index:-1}
+#status:before{background:url("cover.png") 50% 51%/cover no-repeat}
+#status:after{background:linear-gradient(90deg,#04172df7 0,#051d34eb 24%,#08233ab0 43%,#0a233400 72%),linear-gradient(0deg,#061d3477,transparent 38%)}
+.wrap{max-width:520px;width:55%}strong{font-weight:900;letter-spacing:.02em}.mast{font:800 13px/1.5 ui-monospace,monospace;letter-spacing:.16em;color:#7be7d8}
+h1{font-size:clamp(48px,7.9vw,120px);margin:.2em 0;font-weight:1000;line-height:1.08;white-space:nowrap;text-shadow:0 .055em #142742,0 .09em #8b372d}
+em{color:#ffce4b;font-style:normal}
+h2{display:inline-block;margin:8px 0 16px;padding:3px 22px 5px 28px;letter-spacing:.38em;font-size:clamp(17px,2.7vw,30px);line-height:1.4;font-weight:800;background:#d9482c;transform:skewX(-9deg)}
+p{color:#d6e9f4;line-height:1.6;margin:6px 0 18px;font-size:clamp(14px,1.3vw,18px)}
+button,a{color:#ebf6ff;background:none;border:0;cursor:pointer;text-decoration:none;font:inherit;padding:4px 9px;border-radius:5px}
+button:hover,a:hover{background:#204563}
+button:focus-visible,a:focus-visible{outline:3px solid #ffcb44;outline-offset:3px}
+#start{padding:13px 28px;border-radius:5px;font-size:19px;font-weight:850;color:#142b45;background:#ffcd47;box-shadow:0 4px #a45529}
+#start:hover{background:#ffe393}
+#info{color:#ccdeee;font-size:13px;margin-top:16px;max-width:450px}
+#progress{display:block;background:#274969;border:1px solid #507891;max-width:360px;width:100%;height:12px;border-radius:2px;accent-color:#ffce4b}
+#progress::-webkit-progress-bar{background:#274969}#progress::-webkit-progress-value{background:#ffce4b}
+nav{display:flex;align-items:center;gap:14px;border-top:1px solid #284763;background:#0c233a;color:#a7c4d6;padding:8px max(15px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left));font-size:14px;white-space:nowrap;overflow:auto}
+nav a{color:#7ae4d2}nav strong{color:#ffcf5c}nav button{font-weight:650}.grow{flex:1}
+dialog{border:1px solid #4c7a95;border-radius:9px;background:#102b44;color:#fff8dd;max-width:min(530px,94vw);padding:24px}
+dialog::backdrop{background:#051421dd}h3{margin:0 0 12px;font-size:23px}dialog p{font-size:16px}kbd{background:#284862;border:1px solid #587b95;color:#fff;border-radius:4px;padding:2px 6px;white-space:nowrap}
+dialog button{background:#ffcd47;color:#132439;font-weight:750;padding:7px 24px}dialog button:hover{background:#ffe292}
+[hidden]{display:none!important}
+@media(max-width:750px){nav{font-size:13px;gap:4px}nav strong,.wide{display:none}.wrap{width:90%}#status:after{background:linear-gradient(90deg,#04172df7,#051d34aa 64%,#08233a40)}}
+@media(max-height:520px){h1{font-size:10vh}.wrap{width:67%}#status{padding:14px 6vw}#start{font-size:15px;padding:7px 16px}h2{font-size:4.5vh;margin:0 0 6px}.wrap p{font-size:13px;margin:5px 0 10px}.mast,#info{font-size:11px}#info{margin-top:9px}nav{padding:2px 10px;gap:5px;font-size:12px}}
+</style></head>
+<body>
+<main id="game">
+<div id="stage">
+<canvas id="canvas" tabindex="0" aria-label="群岛战棋游戏画面">请使用支持 WebGL 2 的浏览器。</canvas>
+<section id="status">
+<div class="wrap"><div class="mast">TIDEFRONT TACTICS　/　WEB</div>
+<h1>群岛<em>战棋</em></h1><h2>破晓前线</h2>
+<p>选择指挥官，打一局人机对战。<br>也可以在工坊里设计自己的战役。</p>
+<button type="button" id="start">▶　开始试玩</button>
+<progress id="progress" max="1" hidden></progress>
+<div role="status" id="info">首载约 120 MB · 键盘、手柄或触控横屏游玩</div>
+</div></section></div>
+<nav><strong>群岛战棋</strong><span class="wide">↑ ↓ ← → 移动　Enter 确定　Esc 返回</span><span class="grow"></span>
+<button id="help">操作说明</button><button id="full">全屏</button>
+<a href="https://github.com/kaixinbaba/tidefront-vanguard/releases/latest" target="_blank" rel="noopener">下载游戏 ↗</a>
+<a href="https://github.com/kaixinbaba/tidefront-vanguard/blob/release/1.7/COPYRIGHT.md" target="_blank" rel="noopener">版权 ↗</a></nav>
+</main>
+<dialog id="manual"><h3>第一回合</h3>
+<p>从「出击准备」按两次确认开局。点选一支己方部队，在蓝格中选终点，然后选择「待命」「占领」或「攻击」。按 <kbd>E</kbd> 再确认，让 AI 行动。</p>
+<p><kbd>R</kbd> 从主菜单进图鉴，在对局里发动技能。<kbd>F</kbd> 进战役室，<kbd>V</kbd> 试听，<kbd>P</kbd> 暂停。触屏建议横向使用，点界面按钮操作。</p>
+<p>进度保存在当前浏览器。隐私模式或清除站点数据可能丢失存档。跨设备搬运和文件导入导出建议使用桌面版。</p>
+<form method="dialog"><button>明白了</button></form>
+</dialog>
+<script src="index.js"></script>
+<script>
+const config={"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":86060360,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const el=id=>document.getElementById(id);
+const canvas=el("canvas"), manual=el("manual"), info=el("info"), start=el("start"), bar=el("progress");
+// Size the backing store from the actual available box, leaving room for controls.
+function resizeCanvas(){
+ const bounds=el("stage").getBoundingClientRect();
+ const factor=Math.min(devicePixelRatio||1,2,2560/bounds.width,1600/bounds.height);
+ const width=Math.max(1,Math.round(bounds.width*factor)),height=Math.max(1,Math.round(bounds.height*factor));
+ if(canvas.width!==width)canvas.width=width;
+ if(canvas.height!==height)canvas.height=height;
+}
+resizeCanvas();
+new ResizeObserver(resizeCanvas).observe(el("stage"));
+window.addEventListener("resize",resizeCanvas);
+let running=false;
+function fail(error){
+ console.error(error);
+ info.textContent="启动未完成，请检查 WebGL 2、硬件加速和网络连接，或下载桌面版。";
+ bar.hidden=true;start.hidden=false;start.textContent="重新载入";start.onclick=()=>location.reload();
+}
+function progress(done,total){
+ if(!total){bar.removeAttribute("value");return}
+ bar.value=done/total;
+ info.textContent=done===total?"正在初始化战场…":"加载游戏　"+Math.floor(100*done/total)+"%　·　"+(done/1048576).toFixed(1)+" / "+(total/1048576).toFixed(1)+" MB";
+}
+start.onclick=async()=>{
+ start.hidden=true;bar.hidden=false;info.textContent="正在加载引擎…";
+ try{
+  const missing=Engine.getMissingFeatures({threads:false});
+  if(missing.length)throw Error(missing.join(", "));
+  resizeCanvas();
+  const engine=new Engine(config);
+  await engine.startGame({canvas,onProgress:progress,onExit:()=>location.reload()});
+  el("status").hidden=true;running=true;resizeCanvas();canvas.focus();
+ }catch(e){fail(e)}
+};
+el("help").onclick=()=>manual.showModal();
+manual.onclose=()=>{if(running)canvas.focus()};
+el("full").hidden=!document.fullscreenEnabled;
+el("full").onclick=async()=>{
+ try{
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else await el("game").requestFullscreen();
+ }catch(e){console.warn(e)}
+ if(running)canvas.focus();
+};
+document.addEventListener("fullscreenchange",()=>{el("full").textContent=document.fullscreenElement?"退出全屏":"全屏"});
+canvas.addEventListener("contextmenu",event=>event.preventDefault());
+</script></body></html>
+
